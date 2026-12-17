@@ -1,0 +1,6 @@
+Gudang_Pusat Cabang_Timur 8
+Gudang_Pusat Cabang_Utara 12
+Cabang_Timur Cabang_Utara 5
+Cabang_Timur Agen_Selatan 14
+Cabang_Utara Hub_Pelabuhan 15
+Agen_Selatan Hub_Pelabuhan 7
