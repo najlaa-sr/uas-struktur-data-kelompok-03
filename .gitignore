@@ -1,0 +1,10 @@
+# Compiled C++ binaries & object files
+*.exe
+*.out
+*.o
+*.obj
+distribusi
+
+# IDE / Editor configs
+.vscode/
+.idea/
