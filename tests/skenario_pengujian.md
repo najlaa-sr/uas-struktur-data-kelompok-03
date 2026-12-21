@@ -1,37 +1,29 @@
-# Skenario Pengujian Sistem Distribusi Barang (C++)
-**Mata Kuliah:** Struktur Data (SI23110) — Kelompok 3  
-**Penanggung Jawab Modul Searching & Pengujian:** Zalzah Nawrah  
-**Target File Uji:** `src/searching.h`, `src/searching.cpp`, `tests/test_searching.cpp`
+# Skenario Pengujian — Sistem Distribusi Barang (Kelompok 3)
 
----
+Repository: `najlaa-sr/uas-struktur-data-kelompok-03`  
+Tanggal Pembaruan: 20 Desember 2026  
+Executable Uji: `distribusi.exe` (C++17, dikompilasi dari `src/*.cpp`)
 
-## 1. Aturan & Lingkup Pengujian
-- Pengujian mencakup tiga kategori utama: **Normal**, **Batas (Boundary)**, dan **Input Tidak Valid**.
-- Seluruh algoritma pencarian (`linearSearchByKotaTujuan`, `linearSearchByStatus`, `binarySearchByIdPaket`) dan pengurutan bantu (`sortShipmentsByIdManual`) dijalankan tanpa fungsi siap pakai yang dilarang.
-- Hasil tangkapan layar (*screenshot*) setiap pengujian disimpan ke folder `assets/` dan dicatat statusnya (`PASS` / `FAIL`).
+## Ringkasan Status
+- **Terbukti Lulus (berdasarkan bukti output/tangkapan layar):** TC-01, TC-04, TC-05, TC-06, TC-07, TC-08, TC-09 (sebagian: Merge Sort descending).
+- **Perlu Verifikasi / Uji Ulang di Sesi Penuh:** TC-02, TC-03, TC-10 (serta opsi lain pada TC-07 dan TC-08).
 
----
+## Tabel Skenario Pengujian
 
-## 2. Daftar Skenario Pengujian (12 Skenario)
+| ID | Modul / Fitur | Skenario / Input Uji | Hasil yang Diharapkan | Hasil Teramati | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-01 | CRUD & Routing Antrean | Tambah paket valid (`PKT001` P1, `PKT002` P2, `PKT003` P3, `PKT004` P2) | Tersimpan di katalog; P1 masuk Queue, P2–P3 masuk Max-Heap | Paket tampil di katalog dan terdistribusi ke Queue/Heap | Lulus |
+| TC-02 | Validasi Input Negatif | Input ID duplikat, berat `<= 0`, atau pilihan menu di luar `0-8` | Ditolak dengan pesan validasi/error tanpa *crash* | Belum dilampirkan pada sesi ini | Perlu Uji |
+| TC-03 | CRUD Ubah / Hapus | Ubah status atau hapus paket berdasarkan ID (ada & tidak ada) | Status berubah / terhapus; ID tidak ada beri pesan error | Belum dilampirkan pada sesi ini | Perlu Uji |
+| TC-04 | Queue FIFO (Menu 4) | Tampilkan antrean & *dispatch* `PKT001` (`Palapo -> Makassar`) | Keluar sesuai urutan FIFO; status katalog jadi `Sedang Dikirim` | `PKT001` ter-*dispatch*; rute `Palapo -> Makassar` dilaporkan tidak ada di graf | Lulus (Integrasi) |
+| TC-05 | Max-Heap (Menu 5) | *Dispatch* prioritas tertinggi (`PKT003` P3, `PKT002` P2, `PKT004` P2) | Prioritas tertinggi keluar lebih dulu; `PKT004` pakai rute graf | `PKT003`, `PKT002`, dan `PKT004` ter-*dispatch*; `Gudang_Pusat -> Hub_Pelabuhan` bobot `27` | Lulus |
+| TC-06 | Graph Muat File (Menu 6.1) | Muat `data/rute_awal.txt` lalu tampilkan jaringan | 5 lokasi & rute searah tampil sesuai file | `Gudang_Pusat`, `Cabang_Timur`, `Cabang_Utara`, `Agen_Selatan`, `Hub_Pelabuhan` tampil | Lulus |
+| TC-07 | Graph Dijkstra (Menu 5/6.3) | Cari/dispatch rute `Gudang_Pusat -> Hub_Pelabuhan` | Jalur terpendek & total bobot akurat | `Gudang_Pusat -> Cabang_Utara -> Hub_Pelabuhan` (Total bobot: `27`) | Lulus |
+| TC-08 | Graph Kasus Negatif | Dispatch/cari rute `Baubau -> Kendari` atau arah balik `Hub_Pelabuhan -> Gudang_Pusat` | Pesan lokasi tidak ditemukan / tidak ada jalur tanpa *crash* | `Rute Baubau -> Kendari: Lokasi asal atau tujuan tidak ditemukan.` | Lulus |
+| TC-09 | Sorting (Menu 7) | *Merge Sort* descending berdasarkan prioritas; bandingkan *Insertion Sort* | Urutan sesuai kriteria; pembanding *Insertion Sort* teruji | *Merge Sort* descending menghasilkan `PKT002` (3), `PKT001` (2), `PKT003` (1) | Lulus (Sebagian) |
+| TC-10 | Searching (Menu 8) | Linear Search kota (`Makassar`), Linear Search status, Binary Search ID | Hasil sesuai kriteria & *case-insensitive* | Linear Search `Makassar` menemukan `1` data (`PKT001`, status `Sedang Dikirim`) | Lulus (Sebagian) |
 
-| ID TC | Kategori | Fungsi / Fitur | Data / Input Uji | Ekspektasi Hasil | Status | Bukti / Catatan |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | Normal | `linearSearchByKotaTujuan` | 5 data paket; `kotaTujuan = "Palopo"` | Mengembalikan jumlah `2` (`PKT001`, `PKT003`) | `[ ]` | `assets/tc01_kota_normal.png` |
-| **TC-02** | Normal | `linearSearchByKotaTujuan` | 5 data paket; `kotaTujuan = "bone"` (huruf kecil semua) | Mengembalikan jumlah `2` (`PKT002`, `PKT005`, *case-insensitive*) | `[ ]` | `assets/tc02_kota_case.png` |
-| **TC-03** | Normal | `linearSearchByStatus` | 5 data paket; `status = "Terkirim"` | Mengembalikan jumlah `1` (`PKT004`) | `[ ]` | `assets/tc03_status_normal.png` |
-| **TC-04** | Normal | `binarySearchByIdPaket` | 5 data terurut ID (`PKT001`–`PKT005`); `targetId = "PKT003"` | Mengembalikan indeks `2` | `[ ]` | `assets/tc04_binsearch_mid.png` |
-| **TC-05** | Batas | `binarySearchByIdPaket` | 5 data terurut ID; `targetId = "PKT001"` dan `"PKT005"` | Mengembalikan indeks `0` untuk `PKT001` dan `4` untuk `PKT005` | `[ ]` | `assets/tc05_binsearch_batas.png` |
-| **TC-06** | Batas | `binarySearchByKotaTujuan` & `binarySearchByStatus` | Array data kosong (`n = 0`) | Mengembalikan `0` untuk linear search dan `-1` untuk binary search | `[ ]` | `assets/tc06_array_kosong.png` |
-| **TC-07** | Batas | `linearSearchByKotaTujuan` & `binarySearchByIdPaket` | Kata kunci valid tetapi tidak ada di data (`"Kendari"`, `"PKT999"`) | Linear search mengembalikan `0`, binary search mengembalikan `-1` | `[ ]` | `assets/tc07_tidak_ditemukan.png` |
-| **TC-08** | Batas | `binarySearchByIdPaket` | Array berisi tepat **1 elemen** (`PKT001`); cari `"PKT001"` & `"PKT002"` | Mengembalikan `0` untuk `"PKT001"` dan `-1` untuk `"PKT002"` | `[ ]` | `assets/tc08_satu_elemen.png` |
-| **TC-09** | Tidak Valid | `linearSearchByKotaTujuan` | `kotaTujuan = ""` atau `"   "` (hanya spasi) | Mengembalikan `0` (tidak memproses pencarian kosong) | `[ ]` | `assets/tc09_kota_invalid.png` |
-| **TC-10** | Tidak Valid | `linearSearchByStatus` | `status = ""` atau `"  "` (hanya spasi) | Mengembalikan `0` (tidak memproses status kosong) | `[ ]` | `assets/tc10_status_invalid.png` |
-| **TC-11** | Tidak Valid | `binarySearchByIdPaket` | `targetId = ""` atau `n < 0` | Mengembalikan `-1` (ditolak validasi parameter) | `[ ]` | `assets/tc11_id_invalid.png` |
-| **TC-12** | Tidak Valid | `binarySearchByIdPaket` | Array belum terurut (`PKT010`, `PKT002`, `PKT007`), cari `"PKT007"` | Mengembalikan `-1` sebelum diurutkan; mengembalikan indeks `1` setelah `sortShipmentsByIdManual()` | `[ ]` | `assets/tc12_belum_terurut.png` |
-
----
-
-## 3. Cakupan Skenario Integrasi Sistem (Persiapan Fase 4)
-Saat pengujian gabungan bersama tim di Fase 4, pastikan skenario modul *searching* juga diuji bersamaan dengan alur utama sistem:
-- Pencarian paket berstatus `"Dalam Antrean"` atau `"Sedang Dikirim"` setelah operasi *enqueue* / *dequeue* (Queue) dan *push* / *pop* (Heap).
-- Pencarian paket berdasarkan ID setelah proses pengurutan daftar paket oleh modul *sorting*.
+## Catatan Teknis & Tindak Lanjut
+1. **Sinkronisasi Status Saat Dispatch:** Pada TC-04 dan TC-05, `dequeue`/`pop` otomatis mengubah status katalog menjadi `Sedang Dikirim` (terkonfirmasi pada `PKT001` di TC-10)[cite: 1, 2].
+2. **Data Graf vs Kota Paket:** Kota di luar `data/rute_awal.txt` (seperti `Palapo`, `Makassar`, `Baubau`, `Kendari`) memang memicu pesan lokasi tidak ditemukan kecuali ditambahkan lewat menu `6` opsi `2`.
+3. **Kelengkapan Bukti:** Tambahkan *screenshot* untuk TC-02, TC-03, *Insertion Sort* pada TC-09, serta *Binary Search* ID & *Linear Search* status pada TC-10 ke folder `assets/`.
