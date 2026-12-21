@@ -67,29 +67,28 @@ Seluruh struktur data inti dan algoritma pencarian/pengurutan diimplementasikan 
 ## Struktur Folder Repository
 ```text
 uas-struktur-data-kelompok-03/
+├── assets/                   # Dokumentasi tangkapan layar hasil pengujian
+├── data/
+│   ├── .gitkeep
+│   └── rute_awal.txt         # Data awal jaringan lokasi & bobot rute searah
+├── docs/                     # Laporan proyek PDF & bahan presentasi
+├── include/                  # Direktori header tambahan (jika digunakan)
 ├── src/
-│   ├── main.cpp
-│   ├── shipment.h
-│   ├── graph.h
-│   ├── graph.cpp
+│   ├── main.cpp              # Menu CLI utama & integrasi seluruh modul
+│   ├── shipment.h            # Kontrak struct Shipment, ShipmentList & deklarasi CRUD
 │   ├── queue.h
 │   ├── queue.cpp
 │   ├── heap.h
 │   ├── heap.cpp
-│   ├── searching.h
-│   ├── searching.cpp
+│   ├── graph.h
+│   ├── graph.cpp
 │   ├── sorting.h
-│   └── sorting.cpp
-├── include/
-├── data/
-│   └── sample_distribusi.txt
+│   ├── sorting.cpp
+│   ├── searching.h
+│   └── searching.cpp
 ├── tests/
-│   └── skenario_pengujian.md
-├── docs/
-│   ├── Laporan_Proyek.pdf
-│   └── Presentasi_Proyek.pdf
-├── assets/
-│   └── (diagram, flowchart, dan screenshot aplikasi)
+│   ├── skenario_pengujian.md
+│   └── test_searching.cpp
 ├── .gitignore
 └── README.md
 ```
@@ -129,20 +128,14 @@ uas-struktur-data-kelompok-03/
 
 ---
 
-## Dokumentasi Tampilan Aplikasi
-Tangkapan layar (*screenshot*) hasil eksekusi program, menu utama, demo struktur data, serta penanganan input tidak valid dapat ditambahkan pada bagian ini dari folder `assets/`.
-
-- `assets/menu_utama.png` — *(akan diperbarui)*
-- `assets/demo_graph_rute.png` — *(akan diperbarui)*
-- `assets/demo_queue_heap.png` — *(akan diperbarui)*
-- `assets/demo_search_sort.png` — *(akan diperbarui)*
-
+## Dokumentasi Tampilan Aplikasi & Pengujian
+- Rekap lengkap 15 skenario uji (TC-01 s.d. TC-15): [`tests/skenario_pengujian.md`](tests/skenario_pengujian.md)
+- Tangkapan layar eksekusi disimpan di folder `assets/` (tambahkan file PNG hasil uji ke `assets/` sebelum *push* final).
 ---
 
-## Tautan Laporan, Presentasi & Pengujian
-- **Laporan Proyek (PDF):** [`docs/Laporan_Proyek.pdf`](docs/Laporan_Proyek.pdf) *(akan diperbarui)*
-- **Bahan Presentasi (PPTX/PDF):** [`docs/Presentasi_Proyek.pdf`](docs/Presentasi_Proyek.pdf) *(akan diperbarui)*
-- **Skenario & Hasil Pengujian ($\ge 10$ kasus):** [`tests/skenario_pengujian.md`](tests/skenario_pengujian.md) *(akan diperbarui)*
+## Tautan Laporan & Bahan Presentasi
+- **Laporan Proyek (PDF):** `docs/Laporan_Proyek.pdf` *(draf lengkap tersedia di `docs/Laporan_Proyek_Draft.md`)*
+- **Bahan Presentasi (PPTX/PDF):** `docs/Presentasi_Proyek.pdf` *(kerangka 12 slide tersedia di `docs/Presentasi_Proyek_Outline.md`)*
 
 ---
 
